@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Birthday Surprise! 🎂</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffeef8 0%, #ffd6e8 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            perspective: 1500px;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100vh;
+            position: absolute;
+            animation: fadeIn 0.5s ease forward;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        button {
+            padding: 12px 28px;
+            background: #ff5e7e;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 94, 126, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #ff4066;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 94, 126, 0.4);
+        }
+
+        /* --- STAGE 1: NAME INPUT --- */
+        .input-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .input-card h2 {
+            color: #ff5e7e;
+            margin-bottom: 20px;
+        }
+
+        .input-card input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffccd5;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-card input:focus {
+            border-color: #ff5e7e;
+        }
+
+        /* --- STAGE 2: CAKE ANIMATION --- */
+        .cake-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-bottom: 30px;
+        }
+
+        .cake {
+            width: 160px;
+            height: 90px;
+            background: #f7d1d7;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            box-shadow: inset 0 10px 0 #f1b3bc, 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .cake::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            background: #ff5e7e;
+            top: 30px;
+            left: 0;
+        }
+
+        .candle {
+            width: 8px;
+            height: 40px;
+            background: linear-gradient(to top, #fff, #ffccd5);
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        .flame {
+            width: 16px;
+            height: 24px;
+            background: #ff9d00;
+            border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: flicker 0.6s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); rotate: -2deg; }
+            100% { transform: translateX(-50%) scale(1.1); rotate: 3deg; }
+        }
+
+        .typing-text {
+            font-size: 26px;
+            color: #ff4066;
+            font-weight: 700;
+            min-height: 40px;
+            text-align: center;
+        }
+
+        /* --- STAGE 3: PAPER FLIP CARD --- */
+        .card-wrapper {
+            width: 340px;
+            height: 460px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-wrapper.flipped {
+            transform: rotateY(-180deg);
+        }
+
+        .card-side {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        .card-front {
+            background: white;
+            border: 4px solid #ffccd5;
+        }
+
+        .card-back {
+            background: #fff0f3;
+            transform: rotateY(180deg);
+            border: 4px dashed #ff5e7e;
+        }
+
+        .heart-btn {
+            font-size: 60px;
+            cursor: pointer;
+            animation: pulse 1.2s infinite;
+            user-select: none;
+            transition: transform 0.2s;
+        }
+
+        .heart-btn:hover {
+            transform: scale(1.15);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* --- STAGE 4: TREE AND WISHES --- */
+        .final-layout {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 900px;
+            gap: 40px;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .final-layout { flex-direction: column; }
+            canvas { width: 300px; height: 300px; }
+        }
+
+        canvas {
+            background: transparent;
+        }
+
+        .wishes-box {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease 1.5s;
+        }
+
+        .wishes-box.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .wishes-box h3 {
+            color: #ff4066;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .wishes-box p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STAGE 1: NAME INPUT -->
+    <div id="stage1" class="screen active">
+        <div class="input-card">
+            <h2>Who is celebrating today? ✨</h2>
+            <input type="text" id="userName" placeholder="Enter name here..." autocomplete="off">
+            <button onclick="startCelebration()">Next ➔</button>
+        </div>
+    </div>
+
+    <!-- STAGE 2: CAKE ANIMATION -->
+    <div id="stage2" class="screen">
+        <div class="cake-container">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="cake"></div>
+        </div>
+        <div class="typing-text" id="cakeText"></div>
+        <button id="openCardBtn" style="display: none;" onclick="goToCard()">Open Birthday Card ✉️</button>
+    </div>
+
+    <!-- STAGE 3: PAPER FLIP CARD -->
+    <div id="stage3" class="screen">
+        <div class="card-wrapper" id="paperCard">
+            <!-- Front Side -->
+            <div class="card-side card-front">
+                <h2 style="color: #ff5e7e; margin-bottom: 10px;">A Message Inside</h2>
+                <p style="color: #777; text-align: center;">Click below to open the paper fold...</p>
+                <button onclick="flipPaper()">Flip Open ➔</button>
+            </div>
+            <!-- Back Side (Inside) -->
+            <div class="card-side card-back">
+                <h3 style="color: #ff4066; margin-bottom: 20px; text-align: center;">Unlock Your Wishes</h3>
+                <div class="heart-btn" onclick="revealTree()">❤️</div>
+                <p style="font-size: 12px; color: #aaa; margin-top: 15px;">TAP THE HEART</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- STAGE 4: TREE ANIMATION & WISHES -->
+    <div id="stage4" class="screen">
+        <div class="final-layout">
+            <canvas id="treeCanvas" width="400" height="400"></canvas>
+            
+            <div class="wishes-box" id="wishesBox">
+                <h3>To a Wonderful Person! 🎉</h3>
+                <p>• May your day be filled with endless laughter, joy, and unforgettable memories.</p>
+                <p>• Wishing you the strength and focus to achieve all your biggest academic goals and milestones this year.</p>
+                <p>• May every single dream you hold close to your heart start turning into reality today.</p>
+                <p style="margin-top: 20px; font-weight: bold; color: #ff5e7e;">Have the happiest and most fantastic birthday ever! 🚀🎂</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let globalName = "";
+
+        // Transition utility
+        function changeStage(currentId, nextId) {
+            document.getElementById(currentId).classList.remove('active');
+            document.getElementById(nextId).classList.add('active');
+        }
+
+        // --- STAGE 1 -> STAGE 2 ---
+        function startCelebration() {
+            const nameInput = document.getElementById('userName').value.trim();
+            globalName = nameInput ? nameInput : "Birthday Star";
+            
+            changeStage('stage1', 'stage2');
+            setTimeout(typeCakeText, 600);
+        }
+
+        // Dynamic typing effect for cake screen
+        function typeCakeText() {
+            const targetText = `Happy Birthday ${globalName}! 🎉`;
+            const textElement = document.getElementById('cakeText');
+            let index = 0;
+
+            function type() {
+                if (index < targetText.length) {
+                    textElement.innerHTML += targetText.charAt(index);
+                    index++;
+                    setTimeout(type, 100);
+                } else {
+                    document.getElementById('openCardBtn').style.display = 'block';
+                }
+            }
+            type();
+        }
+
+        // --- STAGE 2 -> STAGE 3 ---
+        function goToCard() {
+            changeStage('stage2', 'stage3');
+        }
+
+        function flipPaper() {
+            document.getElementById('paperCard').classList.add('flipped');
+        }
+
+        // --- STAGE 3 -> STAGE 4 ---
+        function revealTree() {
+            changeStage('stage3', 'stage4');
+            initTreeAnimation();
+            setTimeout(() => {
+                document.getElementById('wishesBox').classList.add('show');
+            }, 500);
+        }
+
+        // --- STAGE 4: CANVAS TREE ENGINE ---
+        function initTreeAnimation() {
+            const canvas = document.getElementById('treeCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Generates a recursive branch sequence
+            function drawBranch(startX, startY, len, angle, branchWidth) {
+                ctx.beginPath();
+                ctx.save();
+                ctx.strokeStyle = "#5c4033"; // Tree Trunk Color
+                ctx.lineWidth = branchWidth;
+                ctx.translate(startX, startY);
+                ctx.rotate(angle * Math.PI / 180);
+                ctx.moveTo(0, 0);
+                ctx.lineTo(0, -len);
+                ctx.stroke();
+
+                if (len < 10) {
+                    // Draw a Heart Leaf
+                    ctx.beginPath();
+                    ctx.fillStyle = Math.random() > 0.5 ? "#ff5e7e" : "#ffccd5";
+                    // Simple programmatic heart drawing
+                    ctx.moveTo(0, -len);
+                    ctx.bezierCurveTo(-5, -len-5, -10, -len, 0, -len+10);
+                    ctx.bezierCurveTo(10, -len, 5, -len-5, 0, -len);
+                    ctx.fill();
+                    ctx.restore();
+                    return;
+                }
+
+                // Slow down recursion simulation to look like "growth" over time
+                setTimeout(() => {
+                    drawBranch(0, -len, len * 0.75, angle - 22, branchWidth * 0.7);
+                    drawBranch(0, -len, len * 0.75, angle + 22, branchWidth * 0.7);
+                }, 40);
+
+                ctx.restore();
+            }
+
+            // Start growing the tree from the bottom middle
+            drawBranch(canvas.width / 2, canvas.height, 90, 0, 8);
+        }
+    </script>
+</body>
+</html>
